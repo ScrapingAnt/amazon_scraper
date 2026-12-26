@@ -43,12 +43,16 @@ Options:
   --fileType, -t  File type to save: can be either csv or xls.  [default: "csv"]
   --host, -H      The regional Amazon host (can be amazon.fr, amazon.co.uk,
                   etc.)                         [string] [default: "amazon.com"]
-  --country, -c   Country of proxies location           [string] [default: "us"]
+  --country, -c   Country of proxies location (default: all possible countries)
+                                                          [string] [default: ""]
+  --proxyType, -p Proxy type: datacenter or residential. Residential is blocked
+                  less often, but costs more API credits
+                  (default: datacenter)                                 [string]
 
 
 Examples:
   amazon-proxy-scraper -k 'baking mat' -a '<apiKey>'
-  amazon-proxy-scraper -k 'baking mat' -c 'fr' -h 'amazon.fr' -a '<apiKey>'
+  amazon-proxy-scraper -k 'baking mat' -c 'fr' -H 'amazon.fr' -a '<apiKey>'
 ```
 
 **Example 1**

@@ -7,7 +7,8 @@ const startScraper = async argv => {
     try {
         await new ProductsScraper({ ...argv, showProgress: true }).startScraping();
     } catch (error) {
-        console.log(error);
+        console.error(error instanceof Error ? error.message : error);
+        process.exitCode = 1;
     }
 };
 
@@ -64,6 +65,11 @@ require('yargs')
             default: '',
             type: 'string',
             describe: 'Country of proxies location (default: all possible countries)'
+        },
+        proxyType: {
+            alias: 'p',
+            type: 'string',
+            describe: 'Proxy type: datacenter or residential. Residential is blocked less often, but costs more API credits (default: datacenter)'
         }
     })
     .check(argv => {

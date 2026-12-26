@@ -1,6 +1,7 @@
 module.exports = {
     limit: {
         retry: 3,
+        blockedRetry: 10,
         product: 500,
     },
     supported_countries: [
@@ -21,6 +22,7 @@ module.exports = {
         'sa', // Saudi Arabia
         'us', // USA
     ],
+    supported_proxy_types: ['datacenter', 'residential'],
     supported_filetypes: {
         xls: 'xls',
         csv: 'csv'
